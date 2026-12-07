@@ -14,7 +14,7 @@ module StackOne
 
         # JSON-RPC protocol version
         field :jsonrpc, ::String, { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('jsonrpc'), required: true } }
-        # JSON-RPC method name. Supported values: initialize, tools/list, tools/call.
+        # JSON-RPC method name, such as initialize (before 2026-07-28), server/discover (2026-07-28), tools/list or tools/call.
         field :method, ::String, { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('method'), required: true } }
         # Request id (string or number). Echoed back in the response.
         field :id, Crystalline::Nilable.new(Crystalline::Union.new(::String, ::Float)), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('id') } }
