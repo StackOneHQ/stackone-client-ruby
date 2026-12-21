@@ -12,22 +12,31 @@ module StackOne
         extend T::Sig
         include Crystalline::MetadataFields
 
+        # Present, and `true`, when this authentication method can link accounts at SSO sign-in (Cross App Access) in at least one of its environments. Set only on the entries of the connector's own `authentication` list: the entries listed under an action or an event action never carry it, whatever the method supports.
+        field :cross_app_access, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('cross_app_access') } }
         # The authentication key
         field :key, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('key') } }
         # The authentication label
         field :label, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('label') } }
+        # The release stage of this authentication method (e.g., ga, beta, preview)
+        field :release_stage, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('release_stage') } }
         # The required scopes for this authentication method
         field :required_scopes, Crystalline::Nilable.new(Crystalline::Array.new(::String)), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('required_scopes') } }
+        # Provider access, such as an admin role or permission, needed to set up or link with this method
+        field :requirements, Crystalline::Nilable.new(Models::Shared::Requirements), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('requirements') } }
         # The support information for this authentication method, including configuration and account linking guides
         field :support, Crystalline::Nilable.new(Models::Shared::Support), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('support') } }
         # The authentication type
         field :type, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('type') } }
 
-        sig { params(key: T.nilable(::String), label: T.nilable(::String), required_scopes: T.nilable(T::Array[::String]), support: T.nilable(Models::Shared::Support), type: T.nilable(::String)).void }
-        def initialize(key: nil, label: nil, required_scopes: nil, support: nil, type: nil)
+        sig { params(cross_app_access: T.nilable(T::Boolean), key: T.nilable(::String), label: T.nilable(::String), release_stage: T.nilable(::String), required_scopes: T.nilable(T::Array[::String]), requirements: T.nilable(Models::Shared::Requirements), support: T.nilable(Models::Shared::Support), type: T.nilable(::String)).void }
+        def initialize(cross_app_access: nil, key: nil, label: nil, release_stage: nil, required_scopes: nil, requirements: nil, support: nil, type: nil)
+          @cross_app_access = cross_app_access
           @key = key
           @label = label
+          @release_stage = release_stage
           @required_scopes = required_scopes
+          @requirements = requirements
           @support = support
           @type = type
         end
@@ -35,9 +44,12 @@ module StackOne
         sig { params(other: T.untyped).returns(T::Boolean) }
         def ==(other)
           return false unless other.is_a? self.class
+          return false unless @cross_app_access == other.cross_app_access
           return false unless @key == other.key
           return false unless @label == other.label
+          return false unless @release_stage == other.release_stage
           return false unless @required_scopes == other.required_scopes
+          return false unless @requirements == other.requirements
           return false unless @support == other.support
           return false unless @type == other.type
           true

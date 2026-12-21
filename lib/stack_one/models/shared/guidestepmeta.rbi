@@ -16,6 +16,8 @@ class StackOne::Models::Shared::GuideStepMeta
   def applicable_scopes=(str_); end
   def display_scopes(); end
   def display_scopes=(str_); end
+  def fields_(); end
+  def fields_=(str_); end
   def image(); end
   def image=(str_); end
   def list(); end

@@ -12,9 +12,9 @@ module StackOne
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # Configuration guide
-        field :config, Crystalline::Nilable.new(Models::Shared::Config), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('config') } }
         # Account linking guide
+        field :config, Crystalline::Nilable.new(Models::Shared::Config), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('config') } }
+        # Connector profile setup guide
         field :setup, Crystalline::Nilable.new(Models::Shared::Setup), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('setup') } }
 
         sig { params(config: T.nilable(Models::Shared::Config), setup: T.nilable(Models::Shared::Setup)).void }

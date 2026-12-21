@@ -18,12 +18,15 @@ module StackOne
         field :guides, Crystalline::Nilable.new(Models::Shared::Guides), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('guides') } }
         # Link to support documentation
         field :link, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('link') } }
+        # Provider access, such as an admin role or permission, needed to set up or link with this method
+        field :requirements, Crystalline::Nilable.new(Models::Shared::AuthenticationMetaItemRequirements), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('requirements') } }
 
-        sig { params(description: T.nilable(::String), guides: T.nilable(Models::Shared::Guides), link: T.nilable(::String)).void }
-        def initialize(description: nil, guides: nil, link: nil)
+        sig { params(description: T.nilable(::String), guides: T.nilable(Models::Shared::Guides), link: T.nilable(::String), requirements: T.nilable(Models::Shared::AuthenticationMetaItemRequirements)).void }
+        def initialize(description: nil, guides: nil, link: nil, requirements: nil)
           @description = description
           @guides = guides
           @link = link
+          @requirements = requirements
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -32,6 +35,7 @@ module StackOne
           return false unless @description == other.description
           return false unless @guides == other.guides
           return false unless @link == other.link
+          return false unless @requirements == other.requirements
           true
         end
       end
