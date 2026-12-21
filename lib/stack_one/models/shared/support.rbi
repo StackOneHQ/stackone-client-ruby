@@ -14,4 +14,6 @@ class StackOne::Models::Shared::Support
   def guides=(str_); end
   def link(); end
   def link=(str_); end
+  def requirements(); end
+  def requirements=(str_); end
 end

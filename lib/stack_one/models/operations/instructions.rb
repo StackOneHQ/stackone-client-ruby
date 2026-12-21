@@ -7,7 +7,7 @@
 module StackOne
   module Models
     module Operations
-      # Instructions - Server `instructions` (returned in the MCP initialize handshake) that teach the model the path/query/body/headers parameter envelope: "off" (default) omits them, "on" includes envelope guidance matched to the active param-style
+      # Instructions - Server `instructions` (returned by the MCP handshake: initialize, or server/discover from 2026-07-28) that teach the model the path/query/body/headers parameter envelope: "off" (default) omits them, "on" includes envelope guidance matched to the active param-style
       class Instructions < T::Enum
         enums do
           ON = new('on')

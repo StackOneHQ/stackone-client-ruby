@@ -20,6 +20,10 @@ module StackOne
         field :request_id, ::String, { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('request_id'), required: true } }
         # The account ID
         field :account_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('account_id') } }
+        # The user the call acted as, or the signed-in user for a dashboard call that acted as no one, when the caller may see them in the project. Only present with `expand=acting_user`, and then `null` when the user is not named, for example after they left the organization, or for a call made with a project API key.
+        field :acting_user, Crystalline::Nilable.new(Models::Shared::UnifiedLogActingUser), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('acting_user') } }
+        # The id of the StackOne user the call acted as: the dashboard user, the owner of a personal API key, or the user an MCP session was granted to. Absent for a project API key.
+        field :acting_user_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('acting_user_id') } }
         # The action
         field :action, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('action') } }
         # The agent ID
@@ -30,10 +34,14 @@ module StackOne
         field :auth_type, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('auth_type') } }
         # The child resource
         field :child_resource, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('child_resource') } }
+        # The connector display data — name, logo and categories. Only present when requested via `?expand=connector`; `connector_key`, `connector_version` and `connector_owner` are always returned regardless.
+        field :connector, Crystalline::Nilable.new(Models::Shared::UnifiedLogConnector), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('connector') } }
         # The connector key
         field :connector_key, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('connector_key') } }
         # The connector owner
         field :connector_owner, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('connector_owner') } }
+        # The connector profile ID
+        field :connector_profile_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('connector_profile_id') } }
         # The connector version
         field :connector_version, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('connector_version') } }
         # The duration in milliseconds (legacy field)
@@ -95,19 +103,23 @@ module StackOne
         # The user agent
         field :user_agent, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::StackOne::Utils.field_name('user_agent') } }
 
-        sig { params(log_id: ::String, log_type: Models::Shared::UnifiedLogLogType, request_id: ::String, account_id: T.nilable(::String), action: T.nilable(::String), agent_id: T.nilable(::String), auth_id: T.nilable(::String), auth_type: T.nilable(::String), child_resource: T.nilable(::String), connector_key: T.nilable(::String), connector_owner: T.nilable(::String), connector_version: T.nilable(::String), duration: T.nilable(::Float), duration_ms: T.nilable(::Float), end_time: T.nilable(::DateTime), event_time: T.nilable(::DateTime), http_method: T.nilable(::String), ip_address: T.nilable(::String), is_background: T.nilable(T::Boolean), is_worker: T.nilable(T::Boolean), mode: T.nilable(::String), origin_owner_id: T.nilable(::String), origin_owner_name: T.nilable(::String), path: T.nilable(::String), project_id: T.nilable(::String), provider: T.nilable(::String), resource: T.nilable(::String), service: T.nilable(::String), session_id: T.nilable(::String), source_id: T.nilable(::String), source_type: T.nilable(::String), source_value: T.nilable(::String), start_time: T.nilable(::DateTime), status: T.nilable(::Float), status_code: T.nilable(::Float), stream_type: T.nilable(::String), sub_resource: T.nilable(::String), success: T.nilable(T::Boolean), transport_type: T.nilable(::String), url: T.nilable(::String), user_agent: T.nilable(::String)).void }
-        def initialize(log_id:, log_type:, request_id:, account_id: nil, action: nil, agent_id: nil, auth_id: nil, auth_type: nil, child_resource: nil, connector_key: nil, connector_owner: nil, connector_version: nil, duration: nil, duration_ms: nil, end_time: nil, event_time: nil, http_method: nil, ip_address: nil, is_background: nil, is_worker: nil, mode: nil, origin_owner_id: nil, origin_owner_name: nil, path: nil, project_id: nil, provider: nil, resource: nil, service: nil, session_id: nil, source_id: nil, source_type: nil, source_value: nil, start_time: nil, status: nil, status_code: nil, stream_type: nil, sub_resource: nil, success: nil, transport_type: nil, url: nil, user_agent: nil)
+        sig { params(log_id: ::String, log_type: Models::Shared::UnifiedLogLogType, request_id: ::String, account_id: T.nilable(::String), acting_user: T.nilable(Models::Shared::UnifiedLogActingUser), acting_user_id: T.nilable(::String), action: T.nilable(::String), agent_id: T.nilable(::String), auth_id: T.nilable(::String), auth_type: T.nilable(::String), child_resource: T.nilable(::String), connector: T.nilable(Models::Shared::UnifiedLogConnector), connector_key: T.nilable(::String), connector_owner: T.nilable(::String), connector_profile_id: T.nilable(::String), connector_version: T.nilable(::String), duration: T.nilable(::Float), duration_ms: T.nilable(::Float), end_time: T.nilable(::DateTime), event_time: T.nilable(::DateTime), http_method: T.nilable(::String), ip_address: T.nilable(::String), is_background: T.nilable(T::Boolean), is_worker: T.nilable(T::Boolean), mode: T.nilable(::String), origin_owner_id: T.nilable(::String), origin_owner_name: T.nilable(::String), path: T.nilable(::String), project_id: T.nilable(::String), provider: T.nilable(::String), resource: T.nilable(::String), service: T.nilable(::String), session_id: T.nilable(::String), source_id: T.nilable(::String), source_type: T.nilable(::String), source_value: T.nilable(::String), start_time: T.nilable(::DateTime), status: T.nilable(::Float), status_code: T.nilable(::Float), stream_type: T.nilable(::String), sub_resource: T.nilable(::String), success: T.nilable(T::Boolean), transport_type: T.nilable(::String), url: T.nilable(::String), user_agent: T.nilable(::String)).void }
+        def initialize(log_id:, log_type:, request_id:, account_id: nil, acting_user: nil, acting_user_id: nil, action: nil, agent_id: nil, auth_id: nil, auth_type: nil, child_resource: nil, connector: nil, connector_key: nil, connector_owner: nil, connector_profile_id: nil, connector_version: nil, duration: nil, duration_ms: nil, end_time: nil, event_time: nil, http_method: nil, ip_address: nil, is_background: nil, is_worker: nil, mode: nil, origin_owner_id: nil, origin_owner_name: nil, path: nil, project_id: nil, provider: nil, resource: nil, service: nil, session_id: nil, source_id: nil, source_type: nil, source_value: nil, start_time: nil, status: nil, status_code: nil, stream_type: nil, sub_resource: nil, success: nil, transport_type: nil, url: nil, user_agent: nil)
           @log_id = log_id
           @log_type = log_type
           @request_id = request_id
           @account_id = account_id
+          @acting_user = acting_user
+          @acting_user_id = acting_user_id
           @action = action
           @agent_id = agent_id
           @auth_id = auth_id
           @auth_type = auth_type
           @child_resource = child_resource
+          @connector = connector
           @connector_key = connector_key
           @connector_owner = connector_owner
+          @connector_profile_id = connector_profile_id
           @connector_version = connector_version
           @duration = duration
           @duration_ms = duration_ms
@@ -147,13 +159,17 @@ module StackOne
           return false unless @log_type == other.log_type
           return false unless @request_id == other.request_id
           return false unless @account_id == other.account_id
+          return false unless @acting_user == other.acting_user
+          return false unless @acting_user_id == other.acting_user_id
           return false unless @action == other.action
           return false unless @agent_id == other.agent_id
           return false unless @auth_id == other.auth_id
           return false unless @auth_type == other.auth_type
           return false unless @child_resource == other.child_resource
+          return false unless @connector == other.connector
           return false unless @connector_key == other.connector_key
           return false unless @connector_owner == other.connector_owner
+          return false unless @connector_profile_id == other.connector_profile_id
           return false unless @connector_version == other.connector_version
           return false unless @duration == other.duration
           return false unless @duration_ms == other.duration_ms

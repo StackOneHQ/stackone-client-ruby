@@ -7,7 +7,7 @@
 module StackOne
   module Models
     module Shared
-      # Account linking guide
+      # Connector profile setup guide
       class Setup
         extend T::Sig
         include Crystalline::MetadataFields
